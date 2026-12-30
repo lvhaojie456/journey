@@ -1,5 +1,14 @@
 import './style.css';
+import './romantic.css';
 import Sortable from 'sortablejs';
+import {
+    initRomanticExperience,
+    isRomanticMode,
+    refreshRomanticDecorations,
+    spawnRiverRipple,
+    syncEditBadge,
+    updateMilestoneLedger
+} from './romantic.js';
 
 // ==========================================
 // Custom UI Utils (Toasts & Modals)
@@ -27,7 +36,7 @@ function showModal(title, message, isPrompt = false, defaultValue = '') {
 
         titleEl.innerText = title;
         msgEl.innerText = message;
-        
+
         if (isPrompt) {
             inputEl.style.display = 'block';
             inputEl.value = defaultValue;
@@ -69,28 +78,25 @@ function checkAnniversary() {
 function startPetals() {
     const container = document.getElementById('petals-container');
     if (!container) return;
-    
+
     setInterval(() => {
         const petal = document.createElement('div');
         petal.className = 'petal';
-        
-        const size = Math.random() * 15 + 10;
+
+        const size = Math.random() * 14 + 9;
         petal.style.width = size + 'px';
         petal.style.height = size + 'px';
-        
         petal.style.left = Math.random() * 100 + 'vw';
-        
         petal.style.setProperty('--end-x', (Math.random() * 200 - 100) + 'px');
         petal.style.setProperty('--end-rotation', (Math.random() * 720) + 'deg');
-        
-        petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
-        
+        petal.style.animationDuration = (Math.random() * 3 + 4.5) + 's';
+
         container.appendChild(petal);
-        
+
         setTimeout(() => {
             petal.remove();
         }, 8000);
-    }, 300);
+    }, 340);
 }
 
 // ==========================================
@@ -98,7 +104,7 @@ function startPetals() {
 // ==========================================
 const startDate = new Date('2025-05-02T19:06:00');
 
-// 导航栏点击切换视图逻辑
+// 导航栏点击切换视图逻辑（原版：便当盒/单页切换；诗意版：优雅平滑滚动）
 document.querySelectorAll('nav ul li a').forEach(link => {
     link.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
@@ -111,6 +117,15 @@ document.querySelectorAll('nav ul li a').forEach(link => {
             a.classList.remove('active-nav');
         });
         this.classList.add('active-nav');
+
+        if (isRomanticMode()) {
+            const target = document.getElementById(targetId);
+            if (target) {
+                const top = targetId === 'hero' ? 0 : target.getBoundingClientRect().top + window.scrollY - 84;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+            return;
+        }
 
         if (targetId === 'hero') {
             // 返回首页（便当盒网格）
@@ -141,15 +156,13 @@ function updateTimer() {
     const now = new Date();
     const diff = now - startDate;
 
-    if (diff < 0) return; // 如果日期在未来，不处理
+    if (diff < 0) return;
 
-    // 计算年份和天数
     const date1 = new Date(startDate);
     const date2 = new Date(now);
 
     let years = date2.getFullYear() - date1.getFullYear();
 
-    // 检查是否还没到今年的纪念日
     const currentYearAnniversary = new Date(startDate);
     currentYearAnniversary.setFullYear(date2.getFullYear());
 
@@ -157,11 +170,9 @@ function updateTimer() {
         years--;
     }
 
-    // 计算整年后的日期
     const yearDate = new Date(startDate);
     yearDate.setFullYear(yearDate.getFullYear() + years);
 
-    // 剩余的毫秒数
     let remainingMs = now - yearDate;
 
     const daysMs = 1000 * 60 * 60 * 24;
@@ -180,16 +191,21 @@ function updateTimer() {
 
     const seconds = Math.floor(remainingMs / secondsMs);
 
-    document.getElementById('years').innerText = years;
-    document.getElementById('days').innerText = days;
-    document.getElementById('hours').innerText = hours;
-    document.getElementById('minutes').innerText = minutes;
-    document.getElementById('seconds').innerText = seconds;
+    const romantic = isRomanticMode();
+    const pad = (n) => (romantic ? String(n).padStart(2, '0') : String(n));
+
+    document.getElementById('years').innerText = pad(years);
+    document.getElementById('days').innerText = romantic ? String(days).padStart(3, '0') : String(days);
+    document.getElementById('hours').innerText = pad(hours);
+    document.getElementById('minutes').innerText = pad(minutes);
+    document.getElementById('seconds').innerText = pad(seconds);
 }
 
 // 初始调用并设置定时器
 updateTimer();
 setInterval(updateTimer, 1000);
+setInterval(() => updateMilestoneLedger(startDate), 60000);
+window.addEventListener('ourjourney:modechange', updateTimer);
 
 // ==========================================
 // 动态交互效果
@@ -210,10 +226,10 @@ document.addEventListener('mouseleave', () => {
     if (glow) glow.style.opacity = '0';
 });
 
-// 卡片 3D 悬浮效果
+// 卡片 3D 悬浮效果（仅在原版便当盒模式启用）
 document.querySelectorAll('.card').forEach(card => {
     card.addEventListener('mousemove', e => {
-        if (document.body.classList.contains('view-single')) return; // 单页模式下不应用3D
+        if (isRomanticMode() || document.body.classList.contains('view-single')) return;
 
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -222,7 +238,6 @@ document.querySelectorAll('.card').forEach(card => {
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
-        // 限制旋转角度
         const rotateX = ((y - centerY) / centerY) * -4;
         const rotateY = ((x - centerX) / centerX) * 4;
 
@@ -232,14 +247,21 @@ document.querySelectorAll('.card').forEach(card => {
     });
 
     card.addEventListener('mouseleave', () => {
+        if (isRomanticMode()) return;
         requestAnimationFrame(() => {
             card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
         });
     });
 });
 
-// 点击出现爱心特效
+// 点击反馈：原版保留飘心；诗意版为克制的淡金水波涟漪
 document.addEventListener('click', function (e) {
+    if (isRomanticMode()) {
+        if (e.target.closest('a, button, input, [contenteditable="true"], .gallery-item, .lightbox')) return;
+        spawnRiverRipple(e.clientX, e.clientY);
+        return;
+    }
+
     const heart = document.createElement('div');
     heart.className = 'click-heart';
     heart.innerHTML = '❤';
@@ -252,18 +274,29 @@ document.addEventListener('click', function (e) {
     }, 800);
 });
 
-// Lightbox 图片点击放大预览逻辑
-document.addEventListener('click', function (e) {
-    const galleryItem = e.target.closest('.gallery-item');
-    if (galleryItem && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')) {
-        openLightbox(e.target);
-    }
-});
+// ==========================================
+// Lightbox 影像预览逻辑（支持键盘/按钮前后翻阅）
+// ==========================================
+let currentLightboxIndex = -1;
 
-function openLightbox(mediaElement) {
+function getGalleryMediaElements() {
+    return Array.from(document.querySelectorAll('.gallery-grid .gallery-item img, .gallery-grid .gallery-item video'));
+}
+
+function showLightboxAt(index) {
+    const mediaList = getGalleryMediaElements();
+    if (!mediaList.length) return;
+    currentLightboxIndex = (index + mediaList.length) % mediaList.length;
+
+    const mediaElement = mediaList[currentLightboxIndex];
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxVideo = document.getElementById('lightbox-video');
+    const counter = document.getElementById('lightbox-counter');
+
+    if (counter) {
+        counter.textContent = `${String(currentLightboxIndex + 1).padStart(2, '0')} / ${String(mediaList.length).padStart(2, '0')}`;
+    }
 
     if (mediaElement.tagName === 'IMG') {
         lightboxImg.src = mediaElement.src;
@@ -274,18 +307,33 @@ function openLightbox(mediaElement) {
         lightboxVideo.src = mediaElement.src;
         lightboxVideo.style.display = 'block';
         lightboxImg.style.display = 'none';
-        lightboxVideo.play();
+        lightboxVideo.play().catch(() => {});
     }
 
-    lightbox.style.display = 'flex';
-    // 强制回流以触发淡入动画
-    void lightbox.offsetWidth;
-    lightbox.classList.add('active');
+    if (!lightbox.classList.contains('active')) {
+        lightbox.style.display = 'flex';
+        void lightbox.offsetWidth;
+        lightbox.classList.add('active');
+    }
 }
 
+document.addEventListener('click', function (e) {
+    const galleryItem = e.target.closest('.gallery-item');
+    if (!galleryItem) return;
+    if (e.target.closest('.delete-btn, .edit-btn')) return;
+
+    const media = galleryItem.querySelector('img, video');
+    if (media && (e.target === media || isRomanticMode())) {
+        const list = getGalleryMediaElements();
+        const idx = list.indexOf(media);
+        if (idx >= 0) {
+            showLightboxAt(idx);
+        }
+    }
+});
+
 function closeLightbox(e) {
-    // 如果点击的是图片或视频本身，不关闭
-    if (e && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')) return;
+    if (e && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO' || e.target.closest('.lightbox-nav'))) return;
 
     const lightbox = document.getElementById('lightbox');
     const lightboxVideo = document.getElementById('lightbox-video');
@@ -301,10 +349,64 @@ function closeLightbox(e) {
     }, 300);
 }
 
+// Lightbox Prev / Next buttons & Keyboard support
+document.getElementById('lightbox-prev')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showLightboxAt(currentLightboxIndex - 1);
+});
+
+document.getElementById('lightbox-next')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showLightboxAt(currentLightboxIndex + 1);
+});
+
+document.addEventListener('keydown', (e) => {
+    const lightbox = document.getElementById('lightbox');
+    if (!lightbox || !lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showLightboxAt(currentLightboxIndex - 1);
+    if (e.key === 'ArrowRight') showLightboxAt(currentLightboxIndex + 1);
+});
+
+// Touch swipe navigation in Lightbox for mobile
+let lightboxTouchStartX = 0;
+const lightboxEl = document.getElementById('lightbox');
+lightboxEl?.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) lightboxTouchStartX = e.touches[0].clientX;
+}, { passive: true });
+lightboxEl?.addEventListener('touchend', (e) => {
+    if (!lightboxEl.classList.contains('active') || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - lightboxTouchStartX;
+    if (Math.abs(dx) > 48) {
+        showLightboxAt(dx > 0 ? currentLightboxIndex - 1 : currentLightboxIndex + 1);
+    }
+}, { passive: true });
+
 // ==========================================
 // 验证与编辑模式逻辑 / Cloudflare R2 配置
 // ==========================================
 const r2PublicUrl = import.meta.env.VITE_R2_PUBLIC_URL || '';
+
+function openAuthModal() {
+    const overlay = document.getElementById('auth-overlay');
+    const errEl = document.getElementById('auth-error');
+    if (errEl) errEl.style.display = 'none';
+    if (overlay) {
+        overlay.style.display = 'flex';
+        const input = document.getElementById('auth-answer');
+        if (input) setTimeout(() => input.focus(), 60);
+    }
+}
+
+// Allow pressing Enter inside password input to verify
+document.getElementById('auth-answer')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') verifyAuth();
+});
+
+// Close auth overlay when clicking backdrop outside auth-box
+document.getElementById('auth-overlay')?.addEventListener('click', (e) => {
+    if (e.target.id === 'auth-overlay') skipAuth();
+});
 
 async function loadDataFromCOS() {
     try {
@@ -314,7 +416,7 @@ async function loadDataFromCOS() {
             console.log("尚无云端数据文件，或加载失败");
             return;
         }
-        
+
         const text = await response.text();
         const trimmedText = text.trim();
         if (!trimmedText || trimmedText.startsWith('<')) {
@@ -335,6 +437,7 @@ async function loadDataFromCOS() {
         if (parsed.bucketList) document.querySelector('.bucket-list').innerHTML = parsed.bucketList;
 
         document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        refreshRomanticDecorations();
     } catch (e) {
         console.error("加载云端数据时发生错误", e);
     }
@@ -342,6 +445,7 @@ async function loadDataFromCOS() {
 
 window.addEventListener('DOMContentLoaded', () => {
     checkAnniversary();
+    initRomanticExperience({ startDate, showToast, openAuthModal });
     loadDataFromCOS();
 
     // 默认移除所有可编辑属性，确保仅浏览模式安全
@@ -382,6 +486,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     item.innerHTML = `<img src="${fileUrl}" alt="Memory" referrerPolicy="no-referrer">`;
                 }
                 makeEditable(item);
+                refreshRomanticDecorations();
             }).catch(err => {
                 console.error(err);
                 item.remove();
@@ -401,11 +506,10 @@ async function verifyAuth() {
     btn.disabled = true;
 
     try {
-        // 验证密码是否正确
         const res = await fetch('/api/auth', {
             headers: { 'Authorization': ans }
         });
-        
+
         let isSuccess = false;
         if (res.ok) {
             try {
@@ -419,6 +523,7 @@ async function verifyAuth() {
         if (isSuccess) {
             document.getElementById('auth-overlay').style.display = 'none';
             enableEditMode();
+            showToast('验证通过，已进入编辑模式');
         } else {
             document.getElementById('auth-error').style.display = 'block';
             document.getElementById('auth-error').innerText = '密码错误或后端环境未就绪';
@@ -440,27 +545,25 @@ function skipAuth() {
 function enableEditMode() {
     document.body.classList.add('edit-mode');
     makeEditable(document);
-    
-    // 激活画廊拖拽
+    syncEditBadge();
+
     const gallery = document.querySelector('.gallery-grid');
     if (gallery && !gallery.sortableInstance) {
         gallery.sortableInstance = new Sortable(gallery, {
             animation: 150,
             ghostClass: 'sortable-ghost',
-            delay: 200, // 移动端长按才触发拖拽，防止误触
+            delay: 200,
             delayOnTouchOnly: true
         });
     }
 }
 
 function makeEditable(element) {
-    // 开启文本编辑
     const editableSelectors = ['.timeline-date', '.timeline-title', '.timeline-content p', '.task'];
     editableSelectors.forEach(sel => {
         element.querySelectorAll(sel).forEach(el => el.setAttribute('contenteditable', 'true'));
     });
 
-    // 开启故事点击删除功能
     const timelineItems = element.classList && element.classList.contains('timeline-item') ? [element] : element.querySelectorAll('.timeline-item');
     timelineItems.forEach(item => {
         const oldDelBtn = item.querySelector('.delete-btn');
@@ -473,15 +576,14 @@ function makeEditable(element) {
             e.stopPropagation();
             if (await showModal('删除故事', '确定要删除这个故事吗？')) {
                 item.remove();
+                refreshRomanticDecorations();
             }
         };
         item.appendChild(delBtn);
     });
 
-    // 开启图片点击替换及删除功能
     const galleryItems = element.classList && element.classList.contains('gallery-item') ? [element] : element.querySelectorAll('.gallery-item');
     galleryItems.forEach(item => {
-        // 先移除可能从云端加载的无事件绑定的旧按钮
         const oldDelBtn = item.querySelector('.delete-btn');
         if (oldDelBtn) oldDelBtn.remove();
         const oldEditBtn = item.querySelector('.edit-btn');
@@ -495,13 +597,13 @@ function makeEditable(element) {
             if (await showModal('删除影像', '确定要删除这个影像吗？')) {
                 const mediaObj = item.querySelector('img, video');
                 const mediaSrc = mediaObj ? mediaObj.src : '';
-                item.remove(); // 立即在界面删除
+                item.remove();
+                refreshRomanticDecorations();
 
-                // 如果是云端上的影像，顺便从云端物理删除它释放空间
                 if (mediaSrc.includes(r2PublicUrl) || mediaSrc.includes('r2.dev') || mediaSrc.includes('myqcloud.com')) {
                     try {
                         const urlObj = new URL(mediaSrc);
-                        let key = decodeURIComponent(urlObj.pathname.substring(1)); // removes leading '/'
+                        let key = decodeURIComponent(urlObj.pathname.substring(1));
 
                         const ans = document.getElementById('auth-answer').value;
                         fetch(`/api/delete?key=${key}`, {
@@ -532,7 +634,6 @@ function makeEditable(element) {
         item.appendChild(editBtn);
     });
 
-    // 开启心愿单点击切换状态及删除
     const items = element.classList && element.classList.contains('bucket-item') ? [element] : element.querySelectorAll('.bucket-item');
     items.forEach(item => {
         const checkbox = item.querySelector('.checkbox');
@@ -542,10 +643,10 @@ function makeEditable(element) {
             newCheckbox.addEventListener('click', function () {
                 if (!document.body.classList.contains('edit-mode')) return;
                 item.classList.toggle('completed');
+                refreshRomanticDecorations();
             });
         }
-        
-        // 添加心愿单删除按钮
+
         const oldDelBtn = item.querySelector('.delete-btn');
         if (oldDelBtn) oldDelBtn.remove();
 
@@ -556,6 +657,7 @@ function makeEditable(element) {
             e.stopPropagation();
             if (await showModal('删除心愿', '确定要删除这个心愿吗？')) {
                 item.remove();
+                refreshRomanticDecorations();
             }
         };
         item.appendChild(delBtn);
@@ -565,7 +667,7 @@ function makeEditable(element) {
 function addTimelineItem() {
     const container = document.querySelector('.timeline');
     const item = document.createElement('div');
-    item.className = 'timeline-item';
+    item.className = 'timeline-item is-visible';
     item.innerHTML = `
         <div class="timeline-dot"></div>
         <div class="timeline-content">
@@ -576,27 +678,30 @@ function addTimelineItem() {
     `;
     container.appendChild(item);
     makeEditable(item);
+    refreshRomanticDecorations();
 }
 
 function addGalleryItem() {
     const container = document.querySelector('.gallery-grid');
     const item = document.createElement('div');
-    item.className = 'gallery-item';
+    item.className = 'gallery-item is-visible';
     item.innerHTML = `<img src="https://picsum.photos/seed/new${Date.now()}/400/400" alt="New Memory" referrerPolicy="no-referrer">`;
     container.appendChild(item);
     makeEditable(item);
+    refreshRomanticDecorations();
 }
 
 function addBucketItem() {
     const container = document.querySelector('.bucket-list');
     const item = document.createElement('div');
-    item.className = 'bucket-item';
+    item.className = 'bucket-item is-visible';
     item.innerHTML = `
         <div class="checkbox"></div>
         <div class="task">新心愿</div>
     `;
     container.appendChild(item);
     makeEditable(item);
+    refreshRomanticDecorations();
 }
 
 async function saveEdits() {
@@ -605,8 +710,9 @@ async function saveEdits() {
     btn.innerText = '正在保存到云端...';
     btn.disabled = true;
 
-    // 保存前暂时移除 contenteditable 属性以保持 HTML 干净
+    // 保存前暂时移除 contenteditable 与临时展示类名，保持云端数据干净兼容原版
     document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    document.querySelectorAll('.is-visible').forEach(el => el.classList.remove('is-visible'));
 
     const dataObj = {
         timeline: document.querySelector('.timeline').innerHTML,
@@ -631,8 +737,8 @@ async function saveEdits() {
         console.error(err);
         showToast('网络错误，保存失败');
     }).finally(() => {
-        // 恢复 contenteditable
         enableEditMode();
+        refreshRomanticDecorations();
         btn.innerText = originalText;
         btn.disabled = false;
     });
@@ -651,18 +757,15 @@ window.closeLightbox = closeLightbox;
 // Virtual Pet (Bongo Cat) Logic via PixiJS
 // ==========================================
 import * as PIXI from 'pixi.js';
-// 必须在模块顶层抛出给全局，以供动态导入的 pixi-live2d-display 使用
 window.PIXI = PIXI;
 
 window.addEventListener('DOMContentLoaded', async () => {
     try {
-        // 使用针对 Cubism 3/4 的专属入口，避免报错缺少 Cubism 2 的 live2d.min.js 运行时
         const { Live2DModel } = await import('pixi-live2d-display/cubism4');
 
         const canvas = document.getElementById('live2d-canvas');
         if (!canvas) return;
 
-        // 初始化 Pixi 引擎
         const app = new PIXI.Application({
             view: canvas,
             transparent: true,
@@ -673,7 +776,6 @@ window.addEventListener('DOMContentLoaded', async () => {
             autoDensity: true
         });
 
-        // 加载本地 Bongo Cat 模型
         const model = await Live2DModel.from('/models/bongo-cat/cat.model3.json');
 
         app.stage.addChild(model);
@@ -681,12 +783,10 @@ window.addEventListener('DOMContentLoaded', async () => {
         model.interactive = false;
         model.interactiveChildren = false;
 
-        // 调整 Bongo Cat 的大小和位置
-        model.scale.set(0.12); // Bongo Cat 模型通常比较大，缩小以适应画布
+        model.scale.set(0.12);
         model.x = 0;
         model.y = 0;
 
-        // 启用全局视线追踪 (盯着鼠标看)
         window.addEventListener('mousemove', (event) => {
             model.focus(event.clientX, event.clientY);
         });
@@ -694,7 +794,6 @@ window.addEventListener('DOMContentLoaded', async () => {
         const wrapper = document.getElementById('live2d-wrapper');
         const hitbox = document.getElementById('live2d-hitbox');
 
-        // 绑定“拖拽”与“抚摸”事件
         let isDragging = false;
         let startX = 0;
         let startY = 0;
@@ -705,12 +804,11 @@ window.addEventListener('DOMContentLoaded', async () => {
         const interactionTarget = hitbox || canvas;
 
         interactionTarget.addEventListener('mousedown', (e) => {
-            e.preventDefault(); // 防止拖拽选中等默认行为
+            e.preventDefault();
             isDragging = false;
             startX = e.clientX;
             startY = e.clientY;
 
-            // 获取当前真实位置，并解除 right/bottom 的锁定，转换为 left/top 以便拖动
             const rect = dragTarget.getBoundingClientRect();
             initialLeft = rect.left;
             initialTop = rect.top;
@@ -723,12 +821,10 @@ window.addEventListener('DOMContentLoaded', async () => {
                 const dx = moveEvent.clientX - startX;
                 const dy = moveEvent.clientY - startY;
 
-                // 只有移动超过 5 像素才判定为拖拽（防止点击手抖）
                 if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
                     isDragging = true;
                     dragTarget.style.left = (initialLeft + dx) + 'px';
                     dragTarget.style.top = (initialTop + dy) + 'px';
-                    // 拖拽时取消动画缓冲，并稍微放大以提示抓起状态
                     dragTarget.style.transition = 'none';
                     dragTarget.style.transform = 'scale(1.05)';
                     interactionTarget.classList.add('grabbing');
@@ -743,7 +839,6 @@ window.addEventListener('DOMContentLoaded', async () => {
                 dragTarget.style.transform = 'scale(1)';
                 dragTarget.style.transition = 'transform 0.1s ease-out';
 
-                // 如果没有拖动，说明是“点击/抚摸”
                 if (!isDragging) {
                     try {
                         const randomMotion = Math.floor(Math.random() * 2);
@@ -756,13 +851,11 @@ window.addEventListener('DOMContentLoaded', async () => {
                         console.warn("播放动作失败:", err);
                     }
 
-                    // Q弹反馈
                     dragTarget.style.transform = 'scale(0.95) translateY(10px)';
                     setTimeout(() => {
                         dragTarget.style.transform = 'scale(1) translateY(0)';
                     }, 100);
 
-                    // 飘心特效
                     const heart = document.createElement('div');
                     heart.innerHTML = '❤️';
                     heart.className = 'floating-heart';

@@ -1,56 +1,161 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mode="romantic" data-mood="daylight">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Journey - 情侣纪念</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Our Journey · 吕豪杰与朱梓萌的时光手札</title>
+    <meta name="theme-color" content="#F6F1E9" id="theme-color-meta">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var qMode = params.get('mode') || params.get('style');
+                var savedMode = localStorage.getItem('ourjourney_style_mode');
+                var mode = (qMode === 'classic' || qMode === 'romantic')
+                    ? qMode
+                    : (savedMode === 'classic' ? 'classic' : 'romantic');
+                document.documentElement.dataset.mode = mode;
+
+                var qMood = params.get('mood');
+                var savedMood = localStorage.getItem('ourjourney_romantic_mood');
+                var mood = (qMood === 'twilight' || qMood === 'daylight')
+                    ? qMood
+                    : (savedMood === 'twilight' ? 'twilight' : 'daylight');
+                document.documentElement.dataset.mood = mood;
+
+                var meta = document.getElementById('theme-color-meta');
+                if (meta) {
+                    meta.setAttribute('content', mode === 'classic' ? '#FCFAF8' : (mood === 'twilight' ? '#121013' : '#F6F1E9'));
+                }
+            } catch (e) {
+                document.documentElement.dataset.mode = 'romantic';
+                document.documentElement.dataset.mood = 'daylight';
+            }
+        })();
+    </script>
 </head>
 
 <body>
+    <!-- Romantic Ambient Layers -->
+    <canvas id="romantic-canvas" class="romantic-only" aria-hidden="true"></canvas>
+    <div class="romantic-grain romantic-only" aria-hidden="true"></div>
+    <div class="reading-progress romantic-only" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 
+    <!-- Classic & Subtle Pointer Glow -->
     <div class="mouse-glow" id="mouse-glow"></div>
 
+    <!-- Auth Overlay (Hidden on load in Romantic Mode; opened via Edit button) -->
     <div id="auth-overlay">
         <div class="auth-box">
+            <div class="auth-eyebrow romantic-only">PRIVATE ARCHIVE</div>
             <h2>身份验证</h2>
             <p>问题：58426543</p>
-            <input type="password" id="auth-answer" class="auth-input" placeholder="请输入答案">
+            <input type="password" id="auth-answer" class="auth-input" placeholder="请输入答案" autocomplete="current-password">
             <div class="auth-buttons">
                 <button class="btn btn-primary" onclick="verifyAuth()">验证</button>
                 <button class="btn btn-secondary" onclick="skipAuth()">跳过 (仅浏览)</button>
             </div>
-            <div id="auth-error" style="color: #ff6b6b; margin-top: 15px; display: none; font-size: 14px;">答案错误，请重试
-            </div>
+            <div id="auth-error" style="color: #c25b56; margin-top: 15px; display: none; font-size: 14px;">答案错误，请重试</div>
         </div>
     </div>
+
     <button id="save-btn" onclick="saveEdits()">保存修改</button>
 
-    <nav>
-        <ul>
+    <nav id="site-nav">
+        <div class="nav-brand romantic-only">
+            <a href="#hero" class="brand-link">
+                <span class="brand-title">OUR JOURNEY</span>
+                <span class="brand-sep" aria-hidden="true"></span>
+                <span class="brand-since">2025.05.02</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
             <li><a href="#hero" class="active-nav">首页</a></li>
             <li><a href="#timeline">故事</a></li>
             <li><a href="#gallery">影像</a></li>
             <li><a href="#bucketlist">心愿</a></li>
             <li><a href="/live2d/">陪伴</a></li>
         </ul>
+
+        <div class="nav-controls">
+            <button type="button" class="nav-pill romantic-only" id="mood-toggle" title="切换白昼纸笺 / 沱江暮色" aria-label="切换光影氛围">
+                <span class="pill-icon" id="mood-toggle-icon" aria-hidden="true">☾</span>
+                <span class="pill-label" id="mood-toggle-label">暮色</span>
+            </button>
+            <button type="button" class="nav-pill romantic-only" id="cat-toggle" title="呼出或收起桌面小猫" aria-label="呼出或收起桌面小猫" aria-pressed="false">
+                <span class="pill-label">小猫</span>
+            </button>
+            <button type="button" class="nav-pill" id="edit-trigger" title="身份验证并编辑内容" aria-label="编辑内容">
+                <span class="pill-label" id="edit-trigger-label">编辑</span>
+            </button>
+            <button type="button" class="nav-pill nav-pill-switch" id="mode-toggle" title="在诗意版与最初原版之间随时切换" aria-label="切换界面版本">
+                <span class="pill-label" id="mode-toggle-label">回到原版</span>
+            </button>
+        </div>
     </nav>
 
     <div class="container">
+        <!-- Section 1: Hero & Timer -->
         <section id="hero" class="card hero-card">
-            <h1>Our Journey</h1>
-            <div id="timer">
-                我们已经相爱了 <br class="mobile-break" style="display:none;">
-                <span class="timer-number" id="years">0</span> 年
-                <span class="timer-number" id="days">0</span> 天
-                <span class="timer-number" id="hours">0</span> 小时
-                <span class="timer-number" id="minutes">0</span> 分
-                <span class="timer-number" id="seconds">0</span> 秒
+            <div class="hero-ornament romantic-only" aria-hidden="true">
+                <span class="ornament-line"></span>
+                <span class="ornament-tag">VOLUME I · EST. 2025 · 05 · 02 · 19:06</span>
+                <span class="ornament-line"></span>
             </div>
+
+            <h1>Our Journey</h1>
+
+            <div class="hero-couple romantic-only">
+                <span>吕豪杰</span>
+                <span class="couple-mark" aria-hidden="true">◇</span>
+                <span>朱梓萌</span>
+            </div>
+
+            <p class="hero-epigraph romantic-only">
+                夕阳落在沱江水面上，转身撞见闪闪发光的你，和那一句「在这」。
+            </p>
+
+            <div id="timer">
+                <span class="timer-lead classic-only">我们已经相爱了</span>
+                <br class="mobile-break classic-only" style="display:none;">
+                <span class="timer-unit"><span class="timer-number" id="years">0</span><span class="timer-label">年</span></span>
+                <span class="timer-unit"><span class="timer-number" id="days">0</span><span class="timer-label">天</span></span>
+                <span class="timer-unit"><span class="timer-number" id="hours">0</span><span class="timer-label">小时</span></span>
+                <span class="timer-unit"><span class="timer-number" id="minutes">0</span><span class="timer-label">分</span></span>
+                <span class="timer-unit"><span class="timer-number" id="seconds">0</span><span class="timer-label">秒</span></span>
+            </div>
+
+            <div class="hero-ledger romantic-only" aria-live="polite">
+                <span id="hero-total-days">共度时光记录中</span>
+                <span class="ledger-dot" aria-hidden="true">·</span>
+                <span id="hero-stats-summary">正在翻开时光手札</span>
+                <span class="ledger-dot" aria-hidden="true">·</span>
+                <span id="hero-next-milestone">距离下一次 5 月 2 日</span>
+            </div>
+
+            <a href="#timeline" class="hero-scroll-cue romantic-only" aria-label="向下翻阅我们的故事">
+                <span>向下翻阅</span>
+                <span class="scroll-hairline" aria-hidden="true"></span>
+            </a>
         </section>
 
+        <!-- Section 2: Timeline -->
         <section id="timeline" class="card timeline-card">
-            <h2 class="section-title">我们的故事</h2>
+            <div class="chapter-header romantic-only">
+                <span class="chapter-eyebrow">CHAPTER I · CHRONICLE</span>
+                <h2 class="chapter-heading">我们的故事</h2>
+                <p class="chapter-sub">每一段奔赴与重逢，都值得被认真落笔。</p>
+            </div>
+            <h2 class="section-title classic-only">我们的故事</h2>
+
+            <!-- Auto-populated editorial route strip (outside .timeline so data.json stays pure) -->
+            <div class="footprint-rail romantic-only" id="footprint-rail" aria-label="旅程足迹导航"></div>
+
             <div class="timeline">
                 <div class="timeline-item left">
                     <div class="timeline-content">
@@ -77,8 +182,15 @@
             <button class="add-btn" onclick="addTimelineItem()">+ 添加新故事</button>
         </section>
 
+        <!-- Section 3: Gallery -->
         <section id="gallery" class="card gallery-card">
-            <h2 class="section-title">影像馆</h2>
+            <div class="chapter-header romantic-only">
+                <span class="chapter-eyebrow">CHAPTER II · ARCHIVE</span>
+                <h2 class="chapter-heading">光影与瞬间</h2>
+                <p class="chapter-sub">定格在时间里的风声、笑意，和镜头里忍不住多看一眼的你。</p>
+            </div>
+            <h2 class="section-title classic-only">影像馆</h2>
+
             <div class="gallery-grid">
                 <div class="gallery-item"><img src="https://picsum.photos/seed/love1/600/600" alt="Memory 1"
                         referrerPolicy="no-referrer"></div>
@@ -93,16 +205,33 @@
                 <div class="gallery-item"><img src="https://picsum.photos/seed/love6/600/600" alt="Memory 6"
                         referrerPolicy="no-referrer"></div>
             </div>
-            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <div class="gallery-actions" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                 <button class="add-btn" onclick="addGalleryItem()">+ 添加网络照片</button>
-                <button class="add-btn" onclick="document.getElementById('local-img-upload').click()">+
-                    添加本地照片/视频</button>
+                <button class="add-btn" onclick="document.getElementById('local-img-upload').click()">+ 添加本地照片/视频</button>
                 <input type="file" id="local-img-upload" accept="image/*,video/*" style="display: none;">
             </div>
         </section>
 
+        <!-- Section 4: Bucket List -->
         <section id="bucketlist" class="card bucket-card">
-            <h2 class="section-title">心愿单</h2>
+            <div class="chapter-header romantic-only">
+                <span class="chapter-eyebrow">CHAPTER III · PROMISES</span>
+                <h2 class="chapter-heading">与你共赴的心愿</h2>
+                <p class="chapter-sub">已经走过的算作珍藏，尚未抵达的都留给往后余生。</p>
+            </div>
+            <h2 class="section-title classic-only">心愿单</h2>
+
+            <!-- Auto-populated wish progress bar (outside .bucket-list so data.json stays pure) -->
+            <div class="wish-progress romantic-only" id="wish-progress">
+                <div class="wish-progress-meta">
+                    <span id="wish-progress-text">心愿进度统计中</span>
+                    <span id="wish-progress-ratio">0 / 0</span>
+                </div>
+                <div class="wish-progress-track">
+                    <div class="wish-progress-fill" id="wish-progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+
             <div class="bucket-list">
                 <div class="bucket-item completed">
                     <div class="checkbox"></div>
@@ -127,11 +256,83 @@
             </div>
             <button class="add-btn" onclick="addBucketItem()">+ 添加新心愿</button>
         </section>
+
+        <!-- Section 5 (Romantic Only): Wax-Sealed Keepsake Note & Companion Bridge -->
+        <section id="epilogue" class="epilogue-section romantic-only" aria-label="时光信笺与陪伴">
+            <div class="chapter-header">
+                <span class="chapter-eyebrow">EPILOGUE · KEEPSAKE</span>
+                <h2 class="chapter-heading">一封留给时间的慢递信</h2>
+            </div>
+
+            <div class="letter-stage" id="letter-stage">
+                <button type="button" class="envelope-closed" id="envelope-trigger" aria-expanded="false" aria-controls="letter-paper">
+                    <span class="envelope-flap" aria-hidden="true"></span>
+                    <span class="envelope-border" aria-hidden="true"></span>
+                    <span class="wax-seal" aria-hidden="true">
+                        <span class="wax-seal-inner">L · Z</span>
+                    </span>
+                    <span class="envelope-caption">
+                        <strong>致 朱梓萌</strong>
+                        <small>轻触火漆印，拆开此刻的注脚</small>
+                    </span>
+                </button>
+
+                <article class="letter-paper" id="letter-paper" hidden>
+                    <div class="letter-paper-head">
+                        <span class="letter-postmark">TO: ZHU ZIMENG · SINCE 2025.05.02</span>
+                        <span class="letter-date-stamp" id="letter-today-stamp"></span>
+                    </div>
+                    <div class="letter-body">
+                        <p class="letter-salutation">亲爱的朱梓萌：</p>
+                        <p>
+                            从二零二五年五月二日傍晚七点零六分起，我们已经并肩走过了 <strong id="letter-days-count">—</strong> 天。
+                            沱江的水车声、郑州屋檐下的雨、桑植傍晚的花束，还有元宵灯海里不曾松开的手，都悄悄落进这本手札的 <strong id="letter-stories-count">—</strong> 篇记录与 <strong id="letter-media-count">—</strong> 帧光影里。
+                        </p>
+                        <p>
+                            心愿清单里，我们一起抵达了 <strong id="letter-wishes-done">—</strong> 件，还有 <strong id="letter-wishes-left">—</strong> 件正等着我们慢慢兑现——养一只小猫、周末窝在家里看电视、一起去海边散步，布置属于我们两个人的小家。
+                        </p>
+                        <p>
+                            时间会推着很多事往前走，但这一页永远替我们留着当时心动的温度。不论何时翻开，我都依然像初见时那样，第一眼就能在人群里认出闪闪发光的你。
+                        </p>
+                    </div>
+                    <div class="letter-footer">
+                        <span class="letter-sign">—— 吕豪杰 · 记于时光手札</span>
+                        <button type="button" class="letter-refold-btn" id="letter-close-btn">重新封缄</button>
+                    </div>
+                </article>
+            </div>
+
+            <a href="/live2d/" class="companion-bridge">
+                <div class="companion-bridge-copy">
+                    <span class="bridge-eyebrow">COMPANION ROOM</span>
+                    <h3>想找人说说话的时候</h3>
+                    <p>推开陪伴房间的小门，去和小忆聊一会儿天，递一杯热茶。</p>
+                </div>
+                <span class="bridge-arrow" aria-hidden="true">进入陪伴房间 →</span>
+            </a>
+        </section>
     </div>
+
+    <footer class="romantic-footer romantic-only">
+        <div class="footer-rule" aria-hidden="true"></div>
+        <p class="footer-colophon">OUR JOURNEY · LÜ HAOJIE &amp; ZHU ZIMENG · EST. 2025.05.02</p>
+        <div class="footer-links">
+            <button type="button" class="footer-link-btn" id="footer-mood-btn">切换暮色氛围</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="footer-link-btn" id="footer-cat-btn">呼出桌面小猫</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="footer-link-btn" id="footer-mode-btn">切换回最初原版</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="footer-link-btn" id="footer-edit-btn">身份验证 / 编辑</button>
+        </div>
+    </footer>
 
     <!-- Lightbox Overlay -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-counter romantic-only" id="lightbox-counter">01 / 01</div>
+        <button type="button" class="lightbox-nav lightbox-prev romantic-only" id="lightbox-prev" aria-label="上一张">‹</button>
+        <button type="button" class="lightbox-nav lightbox-next romantic-only" id="lightbox-next" aria-label="下一张">›</button>
+        <span class="lightbox-close" aria-label="关闭预览">&times;</span>
         <img id="lightbox-img" src="" alt="Enlarged Image" style="display: none;">
         <video id="lightbox-video" controls autoplay loop playsinline style="display: none;"></video>
     </div>
@@ -144,7 +345,7 @@
 
     <!-- Custom UI Overlays -->
     <div id="toast-container"></div>
-    
+
     <div id="custom-modal-overlay" class="modal-overlay" style="display: none;">
         <div class="modal-box">
             <h3 id="modal-title">提示</h3>

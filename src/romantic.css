@@ -1,0 +1,1869 @@
+/* ==========================================
+   Our Journey · Romantic Editorial Edition
+   Aesthetic: Archival Linen, Tuojiang Dusk & Antique Gold
+   Strictly scoped to html[data-mode="romantic"]
+   ========================================== */
+
+html[data-mode="romantic"] {
+    --r-bg: #F6F1E9;
+    --r-bg-elevated: rgba(253, 250, 245, 0.84);
+    --r-bg-solid: #FBF8F3;
+    --r-bg-subtle: rgba(240, 233, 223, 0.65);
+    --r-nav-bg: rgba(246, 241, 233, 0.78);
+    --r-ink: #241E1B;
+    --r-ink-secondary: #5E534C;
+    --r-ink-muted: #91847A;
+    --r-gold: #AE8958;
+    --r-gold-soft: rgba(174, 137, 88, 0.24);
+    --r-gold-faint: rgba(174, 137, 88, 0.1);
+    --r-rose: #9E5A54;
+    --r-rose-deep: #7F413D;
+    --r-sage: #5D7064;
+    --r-sage-soft: rgba(93, 112, 100, 0.14);
+    --r-border: rgba(36, 30, 27, 0.09);
+    --r-border-strong: rgba(36, 30, 27, 0.16);
+    --r-shadow-soft: 0 12px 40px rgba(36, 28, 22, 0.045);
+    --r-shadow-hover: 0 22px 54px rgba(36, 28, 22, 0.085);
+    --r-mat-bg: #FCF9F4;
+    --r-envelope-bg: linear-gradient(165deg, #FCF8F1 0%, #EFE6D8 100%);
+    --r-envelope-flap: linear-gradient(180deg, rgba(226, 214, 196, 0.62) 0%, rgba(246, 239, 229, 0.15) 100%);
+    --r-font-display: 'Cormorant Garamond', 'Baskerville', 'Didot', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+    --r-font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'Source Han Serif SC', 'Hiragino Mincho ProN', Georgia, serif;
+    --r-font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+    --r-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    scroll-behavior: smooth;
+}
+
+/* Tuojiang Twilight Mood */
+html[data-mode="romantic"][data-mood="twilight"] {
+    --r-bg: #121013;
+    --r-bg-elevated: rgba(27, 23, 28, 0.78);
+    --r-bg-solid: #1B171C;
+    --r-bg-subtle: rgba(38, 32, 39, 0.68);
+    --r-nav-bg: rgba(18, 16, 19, 0.76);
+    --r-ink: #F4EDE3;
+    --r-ink-secondary: #CEC4B8;
+    --r-ink-muted: #988C81;
+    --r-gold: #D8B480;
+    --r-gold-soft: rgba(216, 180, 128, 0.28);
+    --r-gold-faint: rgba(216, 180, 128, 0.11);
+    --r-rose: #C8847C;
+    --r-rose-deep: #96524B;
+    --r-sage: #88A694;
+    --r-sage-soft: rgba(136, 166, 148, 0.16);
+    --r-border: rgba(242, 235, 225, 0.09);
+    --r-border-strong: rgba(242, 235, 225, 0.18);
+    --r-shadow-soft: 0 16px 46px rgba(0, 0, 0, 0.34);
+    --r-shadow-hover: 0 26px 64px rgba(0, 0, 0, 0.48);
+    --r-mat-bg: #1E1A20;
+    --r-envelope-bg: linear-gradient(165deg, #241F26 0%, #19151B 100%);
+    --r-envelope-flap: linear-gradient(180deg, rgba(216, 180, 128, 0.14) 0%, rgba(25, 21, 27, 0.05) 100%);
+}
+
+html[data-mode="romantic"] .classic-only {
+    display: none !important;
+}
+
+html[data-mode="romantic"] body {
+    background-color: var(--r-bg);
+    background-image:
+        radial-gradient(ellipse 80% 55% at 50% -10%, var(--r-gold-faint), transparent 72%),
+        radial-gradient(ellipse 65% 45% at 88% 35%, rgba(158, 90, 84, 0.045), transparent 70%);
+    color: var(--r-ink);
+    font-family: var(--r-font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.6s var(--r-ease), color 0.6s var(--r-ease);
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Ambient Atmospheric Layers */
+html[data-mode="romantic"] #romantic-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+html[data-mode="romantic"] .romantic-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+html[data-mode="romantic"][data-mood="twilight"] .romantic-grain {
+    opacity: 0.045;
+}
+
+html[data-mode="romantic"] .mouse-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, var(--r-gold-faint) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    transition: opacity 0.6s ease;
+    opacity: 0;
+}
+
+/* Scroll Progress Hairline */
+html[data-mode="romantic"] .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 1200;
+    pointer-events: none;
+    background: transparent;
+}
+
+html[data-mode="romantic"] #reading-progress-bar {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--r-gold), var(--r-rose));
+    transition: width 0.08s linear;
+}
+
+/* ==========================================
+   Editorial Navigation Bar
+   ========================================== */
+html[data-mode="romantic"] nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    padding: 0 clamp(20px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    z-index: 1000;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.45s var(--r-ease), border-color 0.45s var(--r-ease), backdrop-filter 0.45s var(--r-ease);
+}
+
+html[data-mode="romantic"] nav.is-scrolled {
+    background: var(--r-nav-bg);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border-bottom-color: var(--r-border);
+}
+
+html[data-mode="romantic"] .nav-brand {
+    justify-self: start;
+}
+
+html[data-mode="romantic"] .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--r-ink);
+}
+
+html[data-mode="romantic"] .brand-title {
+    font-family: var(--r-font-display);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+}
+
+html[data-mode="romantic"] .brand-sep {
+    width: 14px;
+    height: 1px;
+    background: var(--r-gold);
+    opacity: 0.65;
+}
+
+html[data-mode="romantic"] .brand-since {
+    font-family: var(--r-font-display);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--r-ink-muted);
+}
+
+html[data-mode="romantic"] nav ul.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.8vw, 34px);
+    justify-self: center;
+}
+
+html[data-mode="romantic"] nav ul.nav-links li a {
+    position: relative;
+    text-decoration: none;
+    color: var(--r-ink-secondary);
+    font-family: var(--r-font-serif);
+    font-size: 13.5px;
+    letter-spacing: 0.16em;
+    padding: 6px 2px;
+    transition: color 0.3s ease;
+}
+
+html[data-mode="romantic"] nav ul.nav-links li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--r-gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.35s var(--r-ease);
+}
+
+html[data-mode="romantic"] nav ul.nav-links li a:hover,
+html[data-mode="romantic"] nav ul.nav-links li a.active-nav {
+    color: var(--r-ink);
+}
+
+html[data-mode="romantic"] nav ul.nav-links li a.active-nav::after {
+    transform: scaleX(1);
+}
+
+html[data-mode="romantic"] .nav-controls {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+html[data-mode="romantic"] .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--r-border);
+    background: var(--r-bg-elevated);
+    color: var(--r-ink-secondary);
+    font-family: var(--r-font-sans);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+html[data-mode="romantic"] .nav-pill:hover {
+    border-color: var(--r-gold);
+    color: var(--r-ink);
+}
+
+html[data-mode="romantic"] .nav-pill[aria-pressed="true"],
+html[data-mode="romantic"] body.edit-mode #edit-trigger {
+    border-color: var(--r-gold);
+    color: var(--r-gold);
+    background: var(--r-gold-faint);
+}
+
+html[data-mode="romantic"] .pill-icon {
+    font-size: 11px;
+    line-height: 1;
+}
+
+/* ==========================================
+   Main Editorial Container
+   ========================================== */
+html[data-mode="romantic"] .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 68px clamp(20px, 4vw, 48px) 60px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(96px, 12vh, 148px);
+}
+
+html[data-mode="romantic"] .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+    overflow: visible;
+    transform: none !important;
+}
+
+/* Chapter Headers */
+html[data-mode="romantic"] .chapter-header {
+    text-align: center;
+    margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+html[data-mode="romantic"] .chapter-eyebrow {
+    display: inline-block;
+    font-family: var(--r-font-display);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--r-gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+html[data-mode="romantic"] .chapter-heading {
+    font-family: var(--r-font-serif);
+    font-size: clamp(28px, 3.8vw, 40px);
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--r-ink);
+    margin-bottom: 14px;
+}
+
+html[data-mode="romantic"] .chapter-sub {
+    font-family: var(--r-font-serif);
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--r-ink-muted);
+    letter-spacing: 0.06em;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   Chapter 0: Hero Bookplate & Horology Timer
+   ========================================== */
+html[data-mode="romantic"] .hero-card {
+    position: relative;
+    min-height: calc(100vh - 92px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(48px, 7vh, 88px) clamp(16px, 4vw, 56px) clamp(32px, 5vh, 56px);
+    margin-top: 12px;
+    border: 1px solid var(--r-border);
+    background: var(--r-bg-elevated);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--r-shadow-soft);
+}
+
+/* Delicate inner bookplate double hairline */
+html[data-mode="romantic"] .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid var(--r-gold-soft);
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .hero-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: clamp(24px, 4vh, 38px);
+    width: 100%;
+    max-width: 460px;
+}
+
+html[data-mode="romantic"] .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--r-gold-soft), transparent);
+}
+
+html[data-mode="romantic"] .ornament-tag {
+    font-family: var(--r-font-display);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--r-gold);
+    white-space: nowrap;
+}
+
+html[data-mode="romantic"] .hero-card h1 {
+    font-family: var(--r-font-display);
+    font-size: clamp(50px, 8vw, 94px);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    line-height: 1.04;
+    color: var(--r-ink);
+    margin-bottom: 18px;
+}
+
+html[data-mode="romantic"] .hero-couple {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--r-font-serif);
+    font-size: clamp(16px, 2vw, 20px);
+    letter-spacing: 0.28em;
+    color: var(--r-ink-secondary);
+    margin-bottom: 22px;
+    padding-left: 0.28em;
+}
+
+html[data-mode="romantic"] .couple-mark {
+    color: var(--r-gold);
+    font-size: 12px;
+    letter-spacing: 0;
+    opacity: 0.85;
+}
+
+html[data-mode="romantic"] .hero-epigraph {
+    font-family: var(--r-font-serif);
+    font-size: clamp(14px, 1.6vw, 16px);
+    line-height: 1.9;
+    letter-spacing: 0.08em;
+    color: var(--r-ink-muted);
+    max-width: 520px;
+    margin: 0 auto clamp(34px, 5vh, 52px);
+}
+
+/* Architectural Horology Timer */
+html[data-mode="romantic"] #timer {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(72px, 118px));
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid var(--r-border);
+    border-bottom: 1px solid var(--r-border);
+    padding: clamp(20px, 3vh, 30px) 0;
+    width: 100%;
+    max-width: 660px;
+}
+
+html[data-mode="romantic"] .timer-unit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+}
+
+html[data-mode="romantic"] .timer-unit:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 16%;
+    bottom: 16%;
+    width: 1px;
+    background: var(--r-gold-soft);
+}
+
+html[data-mode="romantic"] .timer-number {
+    font-family: var(--r-font-display);
+    font-size: clamp(32px, 4.6vw, 52px);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--r-ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+html[data-mode="romantic"] #seconds.timer-number {
+    color: var(--r-rose);
+}
+
+html[data-mode="romantic"] .timer-label {
+    font-family: var(--r-font-serif);
+    font-size: 11.5px;
+    letter-spacing: 0.24em;
+    color: var(--r-ink-muted);
+    padding-left: 0.24em;
+}
+
+html[data-mode="romantic"] .hero-ledger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: clamp(22px, 3.2vh, 32px);
+    font-family: var(--r-font-serif);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--r-ink-muted);
+}
+
+html[data-mode="romantic"] .ledger-dot {
+    color: var(--r-gold);
+    opacity: 0.7;
+}
+
+html[data-mode="romantic"] .hero-scroll-cue {
+    margin-top: clamp(30px, 4.5vh, 48px);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--r-ink-muted);
+    font-family: var(--r-font-serif);
+    font-size: 11.5px;
+    letter-spacing: 0.24em;
+    transition: color 0.3s ease;
+}
+
+html[data-mode="romantic"] .hero-scroll-cue:hover {
+    color: var(--r-gold);
+}
+
+html[data-mode="romantic"] .scroll-hairline {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(180deg, var(--r-gold), transparent);
+    animation: gentleBreath 2.8s ease-in-out infinite;
+}
+
+@keyframes gentleBreath {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scaleY(0.85);
+    }
+    50% {
+        opacity: 0.95;
+        transform: scaleY(1);
+    }
+}
+
+/* ==========================================
+   Chapter I: Literary Chronicle Timeline
+   ========================================== */
+html[data-mode="romantic"] .footprint-rail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 2px;
+    max-width: 920px;
+    margin: 0 auto 48px;
+    padding: 13px 16px;
+    border-top: 1px solid var(--r-border);
+    border-bottom: 1px solid var(--r-border);
+}
+
+html[data-mode="romantic"] .footprint-rail::-webkit-scrollbar {
+    display: none;
+}
+
+html[data-mode="romantic"] .footprint-rail:empty {
+    display: none;
+}
+
+html[data-mode="romantic"] .footprint-stop {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    font-family: var(--r-font-serif);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--r-ink-secondary);
+    cursor: pointer;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+html[data-mode="romantic"] .footprint-stop:hover {
+    color: var(--r-gold);
+    background: var(--r-gold-faint);
+}
+
+html[data-mode="romantic"] .footprint-arrow {
+    font-size: 11px;
+    color: var(--r-gold);
+    opacity: 0.5;
+    user-select: none;
+}
+
+html[data-mode="romantic"] .timeline {
+    position: relative;
+    max-width: 840px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    counter-reset: chapter;
+}
+
+html[data-mode="romantic"] .timeline::before {
+    content: '';
+    position: absolute;
+    left: 62px;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--r-gold-soft) 8%, var(--r-gold-soft) 92%, transparent);
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .timeline-dot {
+    display: none !important;
+}
+
+html[data-mode="romantic"] .timeline-item {
+    position: relative;
+    counter-increment: chapter;
+    padding-left: 98px;
+    width: 100%;
+    opacity: 0.2;
+    transform: translateY(14px);
+    transition: opacity 0.65s var(--r-ease), transform 0.65s var(--r-ease);
+}
+
+html[data-mode="romantic"] .timeline-item.is-visible,
+html[data-mode="romantic"] body.edit-mode .timeline-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Pure CSS Chapter Index Number (zero DOM pollution for data.json!) */
+html[data-mode="romantic"] .timeline-item::before {
+    content: counter(chapter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 44px;
+    text-align: right;
+    font-family: var(--r-font-display);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--r-gold);
+    opacity: 0.72;
+    letter-spacing: 0.04em;
+}
+
+/* Refined Diamond Node on Spine */
+html[data-mode="romantic"] .timeline-item::after {
+    content: '';
+    position: absolute;
+    left: 58px;
+    top: 30px;
+    width: 9px;
+    height: 9px;
+    background: var(--r-bg);
+    border: 1.5px solid var(--r-gold);
+    transform: rotate(45deg);
+    transition: background-color 0.35s ease, transform 0.35s var(--r-ease);
+}
+
+html[data-mode="romantic"] .timeline-item:hover::after {
+    background: var(--r-gold);
+    transform: rotate(45deg) scale(1.18);
+}
+
+html[data-mode="romantic"] .timeline-content {
+    background: var(--r-bg-elevated);
+    border: 1px solid var(--r-border);
+    padding: clamp(24px, 3.2vw, 36px) clamp(24px, 3.6vw, 40px);
+    box-shadow: var(--r-shadow-soft);
+    transition: border-color 0.35s ease, box-shadow 0.4s var(--r-ease), transform 0.4s var(--r-ease);
+}
+
+html[data-mode="romantic"] .timeline-item:hover .timeline-content {
+    border-color: var(--r-gold-soft);
+    box-shadow: var(--r-shadow-hover);
+    transform: translateY(-2px);
+}
+
+html[data-mode="romantic"] .timeline-date {
+    display: inline-block;
+    font-family: var(--r-font-serif);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--r-gold);
+    margin-bottom: 10px;
+}
+
+/* Cleanly normalize legacy duplicate empty h3 and saved inline outlines from data.json */
+html[data-mode="romantic"] .timeline-title:empty {
+    display: none;
+}
+
+html[data-mode="romantic"] .timeline-title {
+    font-family: var(--r-font-serif);
+    font-size: clamp(20px, 2.4vw, 24px);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--r-ink);
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+html[data-mode="romantic"] body:not(.edit-mode) .timeline-title,
+html[data-mode="romantic"] body:not(.edit-mode) .timeline-date,
+html[data-mode="romantic"] body:not(.edit-mode) .timeline-content p {
+    outline: none !important;
+    background: transparent !important;
+}
+
+html[data-mode="romantic"] .timeline-content p {
+    font-family: var(--r-font-serif);
+    font-size: 15.5px;
+    line-height: 2.05;
+    color: var(--r-ink-secondary);
+    letter-spacing: 0.03em;
+    text-align: justify;
+    white-space: pre-wrap;
+}
+
+/* ==========================================
+   Chapter II: Fine-Art Film Exhibition Gallery
+   ========================================== */
+html[data-mode="romantic"] .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2.4vw, 30px);
+    counter-reset: frame;
+}
+
+html[data-mode="romantic"] .gallery-item {
+    position: relative;
+    counter-increment: frame;
+    background: var(--r-mat-bg);
+    padding: 12px 12px 42px 12px;
+    border: 1px solid var(--r-border);
+    box-shadow: var(--r-shadow-soft);
+    cursor: pointer;
+    opacity: 0.2;
+    transform: translateY(14px);
+    transition: opacity 0.65s var(--r-ease), transform 0.5s var(--r-ease), box-shadow 0.5s var(--r-ease), border-color 0.4s ease;
+}
+
+html[data-mode="romantic"] .gallery-item.is-visible,
+html[data-mode="romantic"] body.edit-mode .gallery-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html[data-mode="romantic"] .gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--r-shadow-hover);
+    border-color: var(--r-gold-soft);
+}
+
+html[data-mode="romantic"] .gallery-item img,
+html[data-mode="romantic"] .gallery-item video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: rgba(128, 118, 108, 0.12);
+    transition: transform 0.85s var(--r-ease), filter 0.6s ease;
+    filter: saturate(0.95) contrast(1.02);
+}
+
+html[data-mode="romantic"] .gallery-item:hover img,
+html[data-mode="romantic"] .gallery-item:hover video {
+    transform: scale(1.022);
+    filter: saturate(1.04) contrast(1.03);
+}
+
+/* Archival Print Frame Number (pure CSS, zero DOM pollution!) */
+html[data-mode="romantic"] .gallery-item::before {
+    content: 'NO. ' counter(frame, decimal-leading-zero);
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    font-family: var(--r-font-display);
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    color: var(--r-ink-muted);
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .gallery-item::after {
+    content: 'STILL';
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    font-family: var(--r-font-display);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    color: var(--r-ink-muted);
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .gallery-item:has(video)::after {
+    content: '● MOTION';
+    color: var(--r-gold);
+    opacity: 0.95;
+}
+
+html[data-mode="romantic"] .gallery-item .delete-btn {
+    top: 18px;
+    right: 18px;
+}
+
+html[data-mode="romantic"] .gallery-item .edit-btn {
+    top: 18px;
+    right: 54px;
+}
+
+/* ==========================================
+   Chapter III: Letterpress Promise Ledger
+   ========================================== */
+html[data-mode="romantic"] .wish-progress {
+    max-width: 780px;
+    width: 100%;
+    margin: 0 auto 36px;
+}
+
+html[data-mode="romantic"] .wish-progress-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-family: var(--r-font-serif);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--r-ink-muted);
+}
+
+html[data-mode="romantic"] #wish-progress-ratio {
+    font-family: var(--r-font-display);
+    font-size: 16px;
+    color: var(--r-gold);
+    letter-spacing: 0.12em;
+}
+
+html[data-mode="romantic"] .wish-progress-track {
+    width: 100%;
+    height: 2px;
+    background: var(--r-border);
+    overflow: hidden;
+}
+
+html[data-mode="romantic"] .wish-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--r-sage), var(--r-gold));
+    transition: width 0.8s var(--r-ease);
+}
+
+html[data-mode="romantic"] .bucket-list {
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+html[data-mode="romantic"] .bucket-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 84px 20px 22px;
+    background: var(--r-bg-elevated);
+    border: 1px solid var(--r-border);
+    box-shadow: var(--r-shadow-soft);
+    opacity: 0.25;
+    transform: translateY(10px);
+    transition: opacity 0.55s var(--r-ease), transform 0.45s var(--r-ease), border-color 0.3s ease;
+}
+
+html[data-mode="romantic"] .bucket-item.is-visible,
+html[data-mode="romantic"] body.edit-mode .bucket-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html[data-mode="romantic"] .bucket-item:hover {
+    border-color: var(--r-gold-soft);
+    transform: translateY(-2px);
+}
+
+html[data-mode="romantic"] .bucket-item::after {
+    content: '待赴约';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--r-font-serif);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--r-gold);
+    opacity: 0.78;
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .bucket-item.completed {
+    background: var(--r-bg-subtle);
+}
+
+html[data-mode="romantic"] .bucket-item.completed::after {
+    content: '已抵达';
+    color: var(--r-sage);
+    opacity: 0.9;
+}
+
+html[data-mode="romantic"] .checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--r-gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+html[data-mode="romantic"] .bucket-item.completed .checkbox {
+    background: var(--r-sage);
+    border-color: var(--r-sage);
+}
+
+html[data-mode="romantic"] .bucket-item.completed .checkbox::after {
+    content: '✓';
+    color: #FBF8F3;
+    font-size: 11px;
+    line-height: 1;
+}
+
+html[data-mode="romantic"] .bucket-item .task {
+    font-family: var(--r-font-serif);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+    color: var(--r-ink);
+    word-break: break-word;
+}
+
+/* Normalize legacy <font>/<strike>/inline color inside bucket items */
+html[data-mode="romantic"] .bucket-item .task font,
+html[data-mode="romantic"] .bucket-item .task strike,
+html[data-mode="romantic"] .bucket-item .task span {
+    color: inherit !important;
+    text-decoration: none !important;
+    font-family: inherit !important;
+}
+
+html[data-mode="romantic"] .bucket-item.completed .task {
+    color: var(--r-ink-secondary);
+    text-decoration: none;
+}
+
+html[data-mode="romantic"] body.edit-mode .bucket-item .checkbox {
+    cursor: pointer;
+}
+
+/* ==========================================
+   Chapter IV: Wax-Sealed Keepsake Note & Companion Bridge
+   ========================================== */
+html[data-mode="romantic"] .epilogue-section {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+}
+
+html[data-mode="romantic"] .letter-stage {
+    width: 100%;
+}
+
+html[data-mode="romantic"] .envelope-closed {
+    position: relative;
+    width: 100%;
+    min-height: 256px;
+    padding: 46px 28px 34px;
+    border: 1px solid var(--r-border-strong);
+    background: var(--r-envelope-bg);
+    box-shadow: var(--r-shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.45s var(--r-ease), box-shadow 0.45s var(--r-ease), border-color 0.35s ease;
+}
+
+html[data-mode="romantic"] .envelope-closed:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--r-shadow-hover);
+    border-color: var(--r-gold);
+}
+
+html[data-mode="romantic"] .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 122px;
+    background: var(--r-envelope-flap);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-bottom: 1px solid var(--r-border);
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .envelope-border {
+    position: absolute;
+    inset: 10px;
+    border: 1px solid var(--r-gold-soft);
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .wax-seal {
+    position: relative;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #B76861 0%, #8C413C 56%, #682B27 100%);
+    box-shadow:
+        0 8px 20px rgba(96, 36, 32, 0.32),
+        inset 0 2px 4px rgba(255, 224, 210, 0.28),
+        inset 0 -3px 6px rgba(45, 14, 12, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s var(--r-ease), box-shadow 0.45s var(--r-ease);
+}
+
+html[data-mode="romantic"] .envelope-closed:hover .wax-seal {
+    transform: scale(1.07);
+    box-shadow:
+        0 12px 26px rgba(96, 36, 32, 0.4),
+        inset 0 2px 5px rgba(255, 228, 214, 0.35),
+        inset 0 -3px 6px rgba(45, 14, 12, 0.45);
+}
+
+html[data-mode="romantic"] .wax-seal-inner {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 218, 185, 0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--r-font-display);
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    color: rgba(248, 232, 212, 0.92);
+}
+
+html[data-mode="romantic"] .envelope-caption {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+html[data-mode="romantic"] .envelope-caption strong {
+    font-family: var(--r-font-serif);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: var(--r-ink);
+    padding-left: 0.22em;
+}
+
+html[data-mode="romantic"] .envelope-caption small {
+    font-family: var(--r-font-serif);
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    color: var(--r-ink-muted);
+}
+
+html[data-mode="romantic"] .letter-paper {
+    background: var(--r-bg-solid);
+    border: 1px solid var(--r-gold-soft);
+    padding: clamp(32px, 5vw, 56px) clamp(26px, 5vw, 58px);
+    box-shadow: var(--r-shadow-hover);
+    position: relative;
+    animation: letterUnfold 0.7s var(--r-ease);
+}
+
+html[data-mode="romantic"] .letter-paper::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid var(--r-border);
+    pointer-events: none;
+}
+
+@keyframes letterUnfold {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+html[data-mode="romantic"] .letter-paper-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--r-border);
+    font-family: var(--r-font-display);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--r-gold);
+}
+
+html[data-mode="romantic"] .letter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-family: var(--r-font-serif);
+    font-size: 15.5px;
+    line-height: 2.15;
+    letter-spacing: 0.04em;
+    color: var(--r-ink-secondary);
+}
+
+html[data-mode="romantic"] .letter-salutation {
+    color: var(--r-ink);
+    font-size: 17px;
+    letter-spacing: 0.1em;
+}
+
+html[data-mode="romantic"] .letter-body strong {
+    color: var(--r-ink);
+    font-weight: 500;
+    border-bottom: 1px solid var(--r-gold-soft);
+    padding: 0 3px;
+}
+
+html[data-mode="romantic"] .letter-footer {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--r-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+html[data-mode="romantic"] .letter-sign {
+    font-family: var(--r-font-serif);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: var(--r-ink);
+}
+
+html[data-mode="romantic"] .letter-refold-btn {
+    border: 1px solid var(--r-border-strong);
+    background: transparent;
+    color: var(--r-ink-muted);
+    font-family: var(--r-font-serif);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-mode="romantic"] .letter-refold-btn:hover {
+    border-color: var(--r-gold);
+    color: var(--r-gold);
+}
+
+/* Companion Room Bridge Card */
+html[data-mode="romantic"] .companion-bridge {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px clamp(24px, 4vw, 36px);
+    text-decoration: none;
+    background: var(--r-bg-elevated);
+    border: 1px solid var(--r-border);
+    box-shadow: var(--r-shadow-soft);
+    transition: border-color 0.35s ease, transform 0.4s var(--r-ease), box-shadow 0.4s var(--r-ease);
+}
+
+html[data-mode="romantic"] .companion-bridge:hover {
+    border-color: var(--r-gold);
+    transform: translateY(-3px);
+    box-shadow: var(--r-shadow-hover);
+}
+
+html[data-mode="romantic"] .bridge-eyebrow {
+    display: block;
+    font-family: var(--r-font-display);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--r-gold);
+    margin-bottom: 6px;
+}
+
+html[data-mode="romantic"] .companion-bridge h3 {
+    font-family: var(--r-font-serif);
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--r-ink);
+    margin-bottom: 6px;
+}
+
+html[data-mode="romantic"] .companion-bridge p {
+    font-family: var(--r-font-serif);
+    font-size: 13.5px;
+    color: var(--r-ink-muted);
+    letter-spacing: 0.04em;
+}
+
+html[data-mode="romantic"] .bridge-arrow {
+    flex-shrink: 0;
+    font-family: var(--r-font-serif);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--r-gold);
+    transition: transform 0.3s var(--r-ease);
+}
+
+html[data-mode="romantic"] .companion-bridge:hover .bridge-arrow {
+    transform: translateX(4px);
+}
+
+/* ==========================================
+   Colophon Footer
+   ========================================== */
+html[data-mode="romantic"] .romantic-footer {
+    position: relative;
+    z-index: 2;
+    max-width: 1140px;
+    margin: 40px auto 0;
+    padding: 0 clamp(20px, 4vw, 48px) 64px;
+    text-align: center;
+}
+
+html[data-mode="romantic"] .footer-rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--r-border-strong), transparent);
+    margin-bottom: 34px;
+}
+
+html[data-mode="romantic"] .footer-colophon {
+    font-family: var(--r-font-display);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--r-ink-muted);
+    margin-bottom: 16px;
+}
+
+html[data-mode="romantic"] .footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    color: var(--r-ink-muted);
+    font-size: 12.5px;
+}
+
+html[data-mode="romantic"] .footer-link-btn {
+    background: none;
+    border: none;
+    color: var(--r-ink-muted);
+    font-family: var(--r-font-serif);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+html[data-mode="romantic"] .footer-link-btn:hover {
+    color: var(--r-gold);
+}
+
+/* ==========================================
+   Edit Mode, Auth Modal, Save Button & Overlays
+   ========================================== */
+html[data-mode="romantic"] #auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 15, 14, 0.52);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10010;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+html[data-mode="romantic"] .auth-box {
+    position: relative;
+    background: var(--r-bg-solid);
+    border: 1px solid var(--r-gold-soft);
+    padding: 42px 36px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--r-shadow-hover);
+}
+
+html[data-mode="romantic"] .auth-box::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--r-border);
+    pointer-events: none;
+}
+
+html[data-mode="romantic"] .auth-eyebrow {
+    font-family: var(--r-font-display);
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    color: var(--r-gold);
+    margin-bottom: 10px;
+}
+
+html[data-mode="romantic"] .auth-box h2 {
+    font-family: var(--r-font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--r-ink);
+    margin-bottom: 14px;
+}
+
+html[data-mode="romantic"] .auth-box p {
+    font-family: var(--r-font-display);
+    font-size: 17px;
+    letter-spacing: 0.14em;
+    color: var(--r-gold);
+    margin-bottom: 24px;
+}
+
+html[data-mode="romantic"] .auth-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+    background: transparent;
+    border: 1px solid var(--r-border-strong);
+    color: var(--r-ink);
+    font-size: 15px;
+    text-align: center;
+    letter-spacing: 0.12em;
+    outline: none;
+    transition: border-color 0.25s ease;
+}
+
+html[data-mode="romantic"] .auth-input:focus {
+    border-color: var(--r-gold);
+}
+
+html[data-mode="romantic"] .auth-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+html[data-mode="romantic"] .btn {
+    padding: 10px 22px;
+    border: 1px solid var(--r-border-strong);
+    cursor: pointer;
+    font-family: var(--r-font-serif);
+    font-size: 13.5px;
+    letter-spacing: 0.1em;
+    transition: all 0.25s ease;
+}
+
+html[data-mode="romantic"] .btn-primary {
+    background: var(--r-ink);
+    border-color: var(--r-ink);
+    color: var(--r-bg);
+}
+
+html[data-mode="romantic"] .btn-primary:hover {
+    background: var(--r-gold);
+    border-color: var(--r-gold);
+    color: #fff;
+}
+
+html[data-mode="romantic"] .btn-secondary {
+    background: transparent;
+    color: var(--r-ink-secondary);
+}
+
+html[data-mode="romantic"] .btn-secondary:hover {
+    border-color: var(--r-gold);
+    color: var(--r-ink);
+}
+
+html[data-mode="romantic"] #save-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--r-ink);
+    color: var(--r-bg);
+    border: 1px solid var(--r-gold);
+    padding: 12px 26px;
+    border-radius: 999px;
+    box-shadow: var(--r-shadow-hover);
+    cursor: pointer;
+    font-family: var(--r-font-serif);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    z-index: 1000;
+    display: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+html[data-mode="romantic"] #save-btn:hover {
+    background: var(--r-gold);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+html[data-mode="romantic"] body.edit-mode #save-btn {
+    display: block;
+}
+
+html[data-mode="romantic"] body.edit-mode [contenteditable="true"] {
+    transition: background-color 0.25s ease, outline-color 0.25s ease;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+html[data-mode="romantic"] body.edit-mode [contenteditable="true"]:hover,
+html[data-mode="romantic"] body.edit-mode [contenteditable="true"]:focus {
+    outline: 1px dashed var(--r-gold);
+    background: var(--r-gold-faint);
+}
+
+html[data-mode="romantic"] .add-btn {
+    display: none;
+    margin: 30px auto 0;
+    padding: 11px 24px;
+    background: transparent;
+    border: 1px dashed var(--r-gold);
+    color: var(--r-gold);
+    font-family: var(--r-font-serif);
+    font-size: 13.5px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-mode="romantic"] .add-btn:hover {
+    background: var(--r-gold-faint);
+    color: var(--r-ink);
+}
+
+html[data-mode="romantic"] body.edit-mode .add-btn {
+    display: inline-block;
+}
+
+html[data-mode="romantic"] .gallery-actions {
+    margin-top: 8px;
+}
+
+/* Toast & Custom Modal in Romantic Mode */
+html[data-mode="romantic"] .toast {
+    background: var(--r-bg-solid);
+    border: 1px solid var(--r-gold-soft);
+    color: var(--r-ink);
+    padding: 11px 24px;
+    border-radius: 999px;
+    box-shadow: var(--r-shadow-hover);
+    font-family: var(--r-font-serif);
+    font-size: 13.5px;
+    letter-spacing: 0.08em;
+    animation: slideDown 0.35s var(--r-ease) forwards;
+    transition: opacity 0.3s ease;
+}
+
+html[data-mode="romantic"] .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 15, 14, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 10015;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+html[data-mode="romantic"] .modal-box {
+    background: var(--r-bg-solid);
+    border: 1px solid var(--r-gold-soft);
+    padding: 34px 30px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: var(--r-shadow-hover);
+}
+
+html[data-mode="romantic"] .modal-box h3 {
+    font-family: var(--r-font-serif);
+    font-weight: 400;
+    font-size: 19px;
+    letter-spacing: 0.1em;
+    color: var(--r-ink);
+    margin-bottom: 12px;
+}
+
+html[data-mode="romantic"] .modal-box p {
+    font-family: var(--r-font-serif);
+    color: var(--r-ink-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    white-space: pre-line;
+}
+
+/* ==========================================
+   Upgraded Cinema Lightbox
+   ========================================== */
+html[data-mode="romantic"] .lightbox {
+    background: rgba(13, 11, 12, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-mode="romantic"] .lightbox img,
+html[data-mode="romantic"] .lightbox video {
+    max-width: 86vw;
+    max-height: 84vh;
+    border-radius: 2px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 248, 238, 0.12);
+}
+
+html[data-mode="romantic"] .lightbox-counter {
+    position: absolute;
+    top: 26px;
+    left: 32px;
+    font-family: var(--r-font-display);
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    color: rgba(242, 235, 225, 0.78);
+    user-select: none;
+    z-index: 10002;
+}
+
+html[data-mode="romantic"] .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 235, 225, 0.22);
+    background: rgba(20, 17, 19, 0.45);
+    color: rgba(242, 235, 225, 0.88);
+    font-family: var(--r-font-display);
+    font-size: 28px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10002;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+html[data-mode="romantic"] .lightbox-nav:hover {
+    border-color: var(--r-gold);
+    background: rgba(174, 137, 88, 0.24);
+    transform: translateY(-50%) scale(1.06);
+}
+
+html[data-mode="romantic"] .lightbox-prev {
+    left: clamp(14px, 3vw, 34px);
+}
+
+html[data-mode="romantic"] .lightbox-next {
+    right: clamp(14px, 3vw, 34px);
+}
+
+html[data-mode="romantic"] .lightbox-close {
+    font-family: var(--r-font-display);
+    font-weight: 300;
+    font-size: 36px;
+    color: rgba(242, 235, 225, 0.82);
+}
+
+html[data-mode="romantic"] .lightbox-close:hover {
+    color: var(--r-gold);
+}
+
+/* ==========================================
+   Subtle Tuojiang Water-Ripple Click Effect
+   ========================================== */
+.romantic-ripple {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--r-gold);
+    pointer-events: none;
+    z-index: 9996;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.55;
+    animation: riverRipple 0.85s var(--r-ease) forwards;
+}
+
+@keyframes riverRipple {
+    0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 0.55;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(4.6);
+        opacity: 0;
+    }
+}
+
+/* Upgraded understated petals in Romantic Mode (May 2nd anniversary) */
+html[data-mode="romantic"] .petal {
+    background: linear-gradient(135deg, rgba(246, 229, 218, 0.9) 0%, rgba(186, 130, 124, 0.72) 100%);
+    filter: blur(0.4px) drop-shadow(0 2px 6px rgba(158, 90, 84, 0.2));
+}
+
+/* Bongo Cat tucked away cleanly in Romantic Mode until summoned */
+html[data-mode="romantic"] #live2d-wrapper {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.4s var(--r-ease), transform 0.4s var(--r-ease), visibility 0.4s ease;
+}
+
+html[data-mode="romantic"] body.show-cat #live2d-wrapper {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   Responsive Design (Tablet & Mobile)
+   ========================================== */
+@media screen and (max-width: 960px) {
+    html[data-mode="romantic"] nav {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+        padding: 10px 16px 8px;
+        gap: 8px;
+        background: var(--r-nav-bg);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom-color: var(--r-border);
+    }
+
+    html[data-mode="romantic"] .nav-brand {
+        grid-column: 1 / 2;
+        grid-row: 1;
+    }
+
+    html[data-mode="romantic"] .brand-title {
+        font-size: 14px;
+        letter-spacing: 0.16em;
+    }
+
+    html[data-mode="romantic"] .brand-sep,
+    html[data-mode="romantic"] .brand-since {
+        display: none;
+    }
+
+    html[data-mode="romantic"] .nav-controls {
+        grid-column: 2 / 3;
+        grid-row: 1;
+        gap: 6px;
+    }
+
+    html[data-mode="romantic"] nav ul.nav-links {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        width: 100%;
+        justify-content: space-around;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px solid var(--r-border);
+    }
+
+    html[data-mode="romantic"] nav ul.nav-links li a {
+        font-size: 13px;
+        padding: 3px 2px;
+    }
+
+    html[data-mode="romantic"] .container {
+        padding-top: 94px;
+        gap: 78px;
+    }
+
+    html[data-mode="romantic"] .footprint-rail {
+        justify-content: flex-start;
+    }
+
+    html[data-mode="romantic"] .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    html[data-mode="romantic"] .bucket-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    html[data-mode="romantic"] .nav-pill {
+        height: 26px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    html[data-mode="romantic"] #cat-toggle {
+        display: none;
+    }
+
+    html[data-mode="romantic"] .hero-card {
+        min-height: calc(100svh - 110px);
+        padding: 34px 18px 28px;
+    }
+
+    html[data-mode="romantic"] .hero-ledger {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    html[data-mode="romantic"] .ledger-dot {
+        display: none;
+    }
+
+    html[data-mode="romantic"] .hero-card::before {
+        inset: 7px;
+    }
+
+    html[data-mode="romantic"] .ornament-tag {
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+    }
+
+    html[data-mode="romantic"] #timer {
+        grid-template-columns: repeat(5, 1fr);
+        padding: 18px 4px;
+    }
+
+    html[data-mode="romantic"] .timer-unit {
+        padding: 0 2px;
+        gap: 5px;
+    }
+
+    html[data-mode="romantic"] .timer-number {
+        font-size: 26px;
+    }
+
+    html[data-mode="romantic"] .timer-label {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+    }
+
+    html[data-mode="romantic"] .timeline::before {
+        left: 11px;
+    }
+
+    html[data-mode="romantic"] .timeline-item {
+        padding-left: 32px;
+    }
+
+    html[data-mode="romantic"] .timeline-item::before {
+        position: static;
+        display: block;
+        width: auto;
+        text-align: left;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    html[data-mode="romantic"] .timeline-item::after {
+        left: 7px;
+        top: 8px;
+        width: 8px;
+        height: 8px;
+    }
+
+    html[data-mode="romantic"] .timeline-content {
+        padding: 20px 18px;
+    }
+
+    html[data-mode="romantic"] .timeline-content p {
+        font-size: 14.5px;
+        line-height: 1.95;
+        text-align: left;
+    }
+
+    html[data-mode="romantic"] .gallery-grid {
+        gap: 12px;
+    }
+
+    html[data-mode="romantic"] .gallery-item {
+        padding: 8px 8px 34px 8px;
+    }
+
+    html[data-mode="romantic"] .gallery-item::before,
+    html[data-mode="romantic"] .gallery-item::after {
+        bottom: 10px;
+        font-size: 9.5px;
+    }
+
+    html[data-mode="romantic"] .companion-bridge {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    html[data-mode="romantic"] .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-mode="romantic"] .timeline-item,
+    html[data-mode="romantic"] .gallery-item,
+    html[data-mode="romantic"] .bucket-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    html[data-mode="romantic"] .scroll-hairline {
+        animation: none !important;
+    }
+}
